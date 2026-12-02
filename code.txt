@@ -1,0 +1,95 @@
+#include <iostream>
+#include <iomanip>                   // for setprecision()
+#include <vector>
+#include <algorithm>                 // for sort()
+using namespace std;
+
+int main() {
+   int count;
+   int maximum;
+   int minimum;
+   int sum = 0;
+   int counter = 0;
+   double mean;
+   bool palindromeStatus = false;
+   unsigned counter2 = 0;
+   int mode;
+   int highCount = 0;
+   int currentCount = 0;
+
+   // Step 0: Input values
+   cin >> count;
+   vector<int> nums(count);
+   for (int i = 0; i < count; ++i) {
+      cin >> nums.at(i);
+   }
+
+   // Step 1: Find minimum and maximum values
+     minimum = nums.at(0);
+    for (unsigned i = 0; i < nums.size(); i++){
+        if (nums.at(i) < minimum){
+        minimum = nums.at(i);
+        }
+   }
+   cout << "Minimum: " << minimum << endl;
+   
+    maximum = nums.at(0);
+    for (unsigned i = 0; i < nums.size(); i++){
+        if (nums.at(i) > maximum){
+            maximum = nums.at(i);
+        }
+   }
+   cout << "Maximum: " << maximum << endl;
+
+   // Step 2: Calculate mean
+   for (unsigned i = 0; i < nums.size(); i++){
+    sum += nums.at(i);
+    counter++;
+
+   }
+   mean = static_cast<double>(sum) / counter;
+   cout << fixed << setprecision(1) << "Mean: " << mean << endl;
+
+   // Step 3: Check if palindrome
+   for (unsigned i = 0; i < nums.size() / 2; i++) {
+    if (nums.at(i) == nums.at(nums.size() - 1 -i)){
+        counter2++;
+    }
+   }
+   if (counter2 == nums.size() / 2) {
+    palindromeStatus = true;
+   }
+   if (palindromeStatus){
+    cout << "Palindrome: true" << endl; 
+   }
+   else {
+    cout << "Palindrome: false" << endl; 
+   }
+
+   // Sort vector elements in ascending order
+   // Step 4: Find and output median
+   sort(nums.begin(), nums.end());
+   if(nums.size() % 2 == 0){
+     cout << "Median: " << fixed << setprecision(1) << static_cast<double>(nums.at(nums.size() / 2) + (nums.at((nums.size() / 2) - 1))) / 2 << endl;
+   }
+   else {
+    cout << "Median: " << static_cast<double>(nums.at((nums.size() / 2))) << endl;
+   }
+      
+   // Step 5: Find and output mode
+   for(unsigned i = 1; i < nums.size(); i++){
+    if (nums.at(i) == nums.at(i - 1)){
+        currentCount++;
+    }
+    else{
+        currentCount = 1;
+    }
+    if (currentCount > highCount) {
+        highCount = currentCount;
+        mode = nums.at(i);
+    }
+   }
+   cout << "Mode: " << mode << endl;
+   
+   return 0;
+}
